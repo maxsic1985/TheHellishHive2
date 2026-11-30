@@ -226,7 +226,6 @@ public class Inventory : MonoBehaviour
                 Destroy(GameObject.Find("Hover"));
             }
         }
-
         ///создание иконки при перемещении слота  
       //   if (InventoryManager.Instance.HoverObject != null)
       //   {
@@ -244,6 +243,9 @@ public class Inventory : MonoBehaviour
       // // InventoryManager.Instance.HoverObject.transform.SetSiblingIndex(1);
       //  InventoryManager.Instance.HoverObject.transform.SetAsFirstSibling();
       //  }
+      if(InventoryManager.Instance.From!=null)
+Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
+      
     }
 
     public void SetBoolForDrop()
@@ -330,8 +332,7 @@ public class Inventory : MonoBehaviour
     /// <param name="slot"></param>  
     public virtual void ShowToolTlp(GameObject slot)
     {
-        InventoryManager.Instance.toolObject.GetComponent<RectTransform>().transform
-            .SetAsLastSibling(); //вывести на передний фон  
+        InventoryManager.Instance.toolObject.GetComponent<RectTransform>().transform.SetAsLastSibling(); //вывести на передний фон  
 //логика, если выьранный слот не пустой то показать окно ToolTip  
         Slot tmpslot = slot.GetComponent<Slot>(); //временная переменая слот  
         if (slot.GetComponentInParent<Inventory>().isOpen && !tmpslot.isEmpty &&
