@@ -226,26 +226,33 @@ public class Inventory : MonoBehaviour
                 Destroy(GameObject.Find("Hover"));
             }
         }
+
         ///создание иконки при перемещении слота  
-      //   if (InventoryManager.Instance.HoverObject != null)
-      //   {
-      //       Vector3 position=Input.mousePosition;
-      //       position.y = position.y - hoverYOffSet;
-      //       position.x = position.x - hoverYOffSet;
-      //   //    RectTransformUtility.ScreenPointToLocalPointInRectangle(s
-      //   //        InventoryManager.Instance.canvas.transform as RectTransform, Input.mousePosition,
-      //   //        InventoryManager.Instance.canvas.worldCamera, out position);
-      //   //    position.Set(position.x, position.y - hoverYOffSet);
-      //  //     InventoryManager.Instance.HoverObject.transform.position =
-      //      //     InventoryManager.Instance.canvas.transform.TransformPoint(position);
-      //     InventoryManager.Instance.HoverObject.transform.position = (Vector2)position;
-      //     InventoryManager.Instance.HoverObject.transform.SetParent(GameObject.Find("NewInventory").transform);
-      // // InventoryManager.Instance.HoverObject.transform.SetSiblingIndex(1);
-      //  InventoryManager.Instance.HoverObject.transform.SetAsFirstSibling();
-      //  }
-      if(InventoryManager.Instance.From!=null)
-Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
-      
+        //   if (InventoryManager.Instance.HoverObject != null)
+        //   {
+        //       Vector3 position=Input.mousePosition;
+        //       position.y = position.y - hoverYOffSet;
+        //       position.x = position.x - hoverYOffSet;
+        //   //    RectTransformUtility.ScreenPointToLocalPointInRectangle(s
+        //   //        InventoryManager.Instance.canvas.transform as RectTransform, Input.mousePosition,
+        //   //        InventoryManager.Instance.canvas.worldCamera, out position);
+        //   //    position.Set(position.x, position.y - hoverYOffSet);
+        //  //     InventoryManager.Instance.HoverObject.transform.position =
+        //      //     InventoryManager.Instance.canvas.transform.TransformPoint(position);
+        //     InventoryManager.Instance.HoverObject.transform.position = (Vector2)position;
+        //     InventoryManager.Instance.HoverObject.transform.SetParent(GameObject.Find("NewInventory").transform);
+        // // InventoryManager.Instance.HoverObject.transform.SetSiblingIndex(1);
+        //  InventoryManager.Instance.HoverObject.transform.SetAsFirstSibling();
+        //  }
+       
+        
+     
+        
+        if (InventoryManager.Instance.From != null)
+        {
+            Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
+           
+        }
     }
 
     public void SetBoolForDrop()
@@ -320,10 +327,11 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
     }
 
     public void PointerEnter()
-    { //if (canvasGroup.alpha > 0)
-    //   {
-            mouseInside = true;
-     //   }
+    {
+        //if (canvasGroup.alpha > 0)
+        //   {
+        mouseInside = true;
+        //   }
     }
 
     /// <summary>  
@@ -332,7 +340,8 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
     /// <param name="slot"></param>  
     public virtual void ShowToolTlp(GameObject slot)
     {
-        InventoryManager.Instance.toolObject.GetComponent<RectTransform>().transform.SetAsLastSibling(); //вывести на передний фон  
+        InventoryManager.Instance.toolObject.GetComponent<RectTransform>().transform
+            .SetAsLastSibling(); //вывести на передний фон  
 //логика, если выьранный слот не пустой то показать окно ToolTip  
         Slot tmpslot = slot.GetComponent<Slot>(); //временная переменая слот  
         if (slot.GetComponentInParent<Inventory>().isOpen && !tmpslot.isEmpty &&
@@ -353,8 +362,8 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
     /// </summary>  
     public void HideToolTlp()
     {
-        if( InventoryManager.Instance.toolObject!=null)
-        InventoryManager.Instance.toolObject.SetActive(false);
+        if (InventoryManager.Instance.toolObject != null)
+            InventoryManager.Instance.toolObject.SetActive(false);
     }
 
     /// <summary>  
@@ -367,7 +376,7 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
         {
             Slot tmp = allSlots[i].GetComponent<Slot>();
 
-           // if (!tmp.isEmpty && tmp.CurrentItem != null && tmp.CurrentItem.Item != null)
+            // if (!tmp.isEmpty && tmp.CurrentItem != null && tmp.CurrentItem.Item != null)
             if (!tmp.isEmpty)
             {
                 content += i + "-" + tmp.CurrentItem.Item.ItemName.ToString() + "-" + tmp.Items.Count.ToString() + ";";
@@ -599,17 +608,17 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
     /// <param name="clicked">тапнутый слот</param>  
     public void MoveItem(GameObject clicked)
     {
-     //   CanvasGroup cg = clicked.transform.parent.GetComponent<CanvasGroup>();
+        //   CanvasGroup cg = clicked.transform.parent.GetComponent<CanvasGroup>();
 
 
 // if (cg != null && cg.alpha > 0 || clicked.transform.parent.parent.GetComponent<CanvasGroup>().alpha>0)  
-    //    if (cg != null && cg.alpha > 0 || clicked.transform.parent.GetComponent<Inventory>().isOpen)
+        //    if (cg != null && cg.alpha > 0 || clicked.transform.parent.GetComponent<Inventory>().isOpen)
         if (true)
         {
             InventoryManager.Instance.Clicked = clicked; //привязываем статическому clicked текущий  
 
-           if (!InventoryManager.Instance.MovingSlot.isEmpty)
-            //if (InventoryManager.Instance.Clicked!=null)
+            if (!InventoryManager.Instance.MovingSlot.isEmpty)
+                //if (InventoryManager.Instance.Clicked!=null)
             {
                 Slot tmp = clicked.GetComponent<Slot>();
 
@@ -634,7 +643,9 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
 //назначения слота который будет перемещаться  
 // else if (InventoryManager.Instance.From == null && clicked.transform.parent.GetComponent<Inventory>().isOpen && !Input.GetKey(KeyCode.LeftShift))  
 
-            else if (InventoryManager.Instance.From == null)// &&clicked.transform.parent.GetComponent<Inventory>().isOpen && !Input.GetKey(KeyCode.LeftShift))
+            else if
+                (InventoryManager.Instance.From ==
+                 null) // &&clicked.transform.parent.GetComponent<Inventory>().isOpen && !Input.GetKey(KeyCode.LeftShift))
             {
                 if (!clicked.GetComponent<Slot>().isEmpty &&
                     !GameObject.Find("Hover")) //если выбранный слот не пустой  
@@ -735,8 +746,8 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
         RectTransform hoverTransform = InventoryManager.Instance.HoverObject.GetComponent<RectTransform>();
         RectTransform clickedTransform = InventoryManager.Instance.Clicked.GetComponent<RectTransform>();
 //установить перемещаемому объекту размер такой же как и у выбранного слота  
-        hoverTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, clickedTransform.sizeDelta.x/2);
-        hoverTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, clickedTransform.sizeDelta.y/2);
+        hoverTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, clickedTransform.sizeDelta.x / 2);
+        hoverTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, clickedTransform.sizeDelta.y / 2);
 //сделать перемещаемый объект дочерним от canvas  
         InventoryManager.Instance.HoverObject.transform.SetParent(GameObject.Find("Canvas").transform, false);
 //подкорректировать размер  
@@ -747,7 +758,7 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
             InventoryManager.Instance.MovingSlot.Items.Count > 1
                 ? InventoryManager.Instance.MovingSlot.Items.Count.ToString()
                 : string.Empty;
-        
+
         InventoryManager.Instance.HoverObject.transform.SetAsFirstSibling();
     }
 
@@ -929,8 +940,8 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
     {
         if (transform.parent.gameObject.activeSelf)
         {
-          //  StartCoroutine("FadeOut"); //скрыть инвентарь  
-         // canvasGroup.alpha = 0;
+            //  StartCoroutine("FadeOut"); //скрыть инвентарь  
+            // canvasGroup.alpha = 0;
             PutItemBack(); //вернуть выбранный итем обратно  
             InventoryManager.Instance.From = null;
             InventoryManager.Instance.To = null;
@@ -943,8 +954,8 @@ Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
         else
         {
             MM.StopControl();
-           // StartCoroutine("FadeIn");
-          // canvasGroup.alpha = 1;
+            // StartCoroutine("FadeIn");
+            // canvasGroup.alpha = 1;
             isOpen = true;
             sound2.GetComponent<AudioSource>().PlayOneShot(SFX);
             InventoryManager.Instance.From = null;
