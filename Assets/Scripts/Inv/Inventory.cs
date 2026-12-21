@@ -950,9 +950,11 @@ public class Inventory : MonoBehaviour
             sound2.GetComponent<AudioSource>().PlayOneShot(SFX);
             MM.StartControl();
             ControlsService.UnLockControls(FindAnyObjectByType<FirstPersonController>());
+            transform.parent.gameObject.SetActive(false);
         }
         else
         {
+            transform.parent.gameObject.SetActive(true);
             MM.StopControl();
             // StartCoroutine("FadeIn");
             // canvasGroup.alpha = 1;
