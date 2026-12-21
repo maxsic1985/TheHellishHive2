@@ -340,6 +340,7 @@ public class Inventory : MonoBehaviour
     /// <param name="slot"></param>  
     public virtual void ShowToolTlp(GameObject slot)
     {
+        return;
         InventoryManager.Instance.toolObject.GetComponent<RectTransform>().transform
             .SetAsLastSibling(); //вывести на передний фон  
 //логика, если выьранный слот не пустой то показать окно ToolTip  

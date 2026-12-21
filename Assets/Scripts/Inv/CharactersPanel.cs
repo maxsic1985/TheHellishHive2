@@ -78,6 +78,7 @@ public class CharactersPanel : Inventory
     /// <param name="slot"></param>
     public override void ShowToolTlp(GameObject slot)
     {
+        return;
         InventoryManager.Instance.toolObject.GetComponent<RectTransform>().transform.SetAsLastSibling();//вывести на передний фон
         //логика, если выьранный слот не пустой то показать окно ToolTip
         Slot tmpslot = slot.GetComponent<Slot>();//временная переменая слот
