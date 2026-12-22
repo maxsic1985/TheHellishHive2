@@ -90,7 +90,7 @@ public class PlayerHelper : MonoBehaviour
     public Inventory inventory;
 
     // private Inventory chest; //банк
-    public Inventory CharPanel;
+ //   public Inventory CharPanel;
 
 
     private int intellect;
@@ -357,22 +357,22 @@ public class PlayerHelper : MonoBehaviour
             //   namePlayer.text = namePlayerString;
             if (LvlPlayer >= 10)
             {
-                texlvl2.text = "Max Lvl";
+          //      texlvl2.text = "Max Lvl";
                 texlvl.text = "Max Lvl";
             }
             else
             {
-                texlvl2.text = lvlPlayer.ToString();
+           //     texlvl2.text = lvlPlayer.ToString();
                 texlvl.text = lvlPlayer.ToString();
             }
 
-            HPtext.text = "" + HpCur + "/" + hpMax.ToString();
+//            HPtext.text = "" + HpCur + "/" + hpMax.ToString();
             HPtextBAR.text = "" + HpCur + "/" + hpMax.ToString();
             MPtextBAR.text = "" + ManaCur + "/" + manaMax.ToString();
-            MPtext.text = "" + ManaCur + "/" + manaMax.ToString();
+  //          MPtext.text = "" + ManaCur + "/" + manaMax.ToString();
             manaPlayer.value = ManaCur;
             manaPlayer.maxValue = manaMax;
-            LVLMenutext.text = "" + Exp + "/" + maxexp.ToString();
+//            LVLMenutext.text = "" + Exp + "/" + maxexp.ToString();
             hPText.value = HpCur;
             Debug.Log($"HpCur:{HpCur}");
             hPText.maxValue = hpMax;
@@ -517,7 +517,7 @@ public class PlayerHelper : MonoBehaviour
     //Открыть окно персонажа
     public void OpenCharPanel()
     {
-        CharPanel.GetComponent<Inventory>().ShowInventory();
+    //    CharPanel.GetComponent<Inventory>().ShowInventory();
     }
 
     /// <summary>

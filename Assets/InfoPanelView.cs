@@ -6,7 +6,6 @@ public class InfoPanelView : MonoBehaviour
     public Text Name;
     public Text Description;
     public Text ItemType;
-    public Text ItemQuality;
     public Image ItemImage;
     public Sprite EmptyImage;
     string newLine = string.Empty;
@@ -30,7 +29,6 @@ public class InfoPanelView : MonoBehaviour
     {
         Name.text = "";
         Description.text = "";
-        ItemQuality.text = "";
         ItemType.text = "";
         ItemImage.sprite = EmptyImage;
     }
@@ -45,7 +43,6 @@ public class InfoPanelView : MonoBehaviour
         
         Name.text = qualityTxt.ToString();
         Description.text = InventoryManager.Instance.From.CurrentItem.Item.Description;
-        ItemQuality.text = qualityTxt;
         ItemType.text = InventoryManager.Instance.From.CurrentItem.Item.ItemType.ToString();
         ItemImage.sprite = InventoryManager.Instance.From.CurrentItem.spriteHighlith;
     }

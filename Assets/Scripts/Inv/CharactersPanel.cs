@@ -95,6 +95,7 @@ public class CharactersPanel : Inventory
 
     public void CalcStats()
     {
+        print("CalcStats");
         int atack = 0;
         int strenght = 0;
         int stamina = 0;
