@@ -250,7 +250,7 @@ public class Inventory : MonoBehaviour
         
         if (InventoryManager.Instance.From != null)
         {
-            Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
+        //    Debug.Log(InventoryManager.Instance.From.CurrentItem.GetToolTip());
            
         }
     }
@@ -390,7 +390,7 @@ public class Inventory : MonoBehaviour
         PlayerPrefs.SetFloat(gameObject.name + "slotPaddingLeft", slotPaddingLeft);
         PlayerPrefs.SetFloat(gameObject.name + "slotPaddingTop", slotPaddingTop);
         PlayerPrefs.SetFloat(gameObject.name + "slotSize", slotSize);
-        PlayerPrefs.SetFloat(gameObject.name + "xPos", inventoryRect.position.x);
+     //   PlayerPrefs.SetFloat(gameObject.name + "xPos", inventoryRect.position.x);
         PlayerPrefs.SetFloat(gameObject.name + "yPos", inventoryRect.position.y);
         PlayerPrefs.Save();
         Debug.Log("Save Inventory");
@@ -410,7 +410,7 @@ public class Inventory : MonoBehaviour
         slotSize = PlayerPrefs.GetFloat(gameObject.name + "slotSize");
 //Установить позицию инвентаря  
         inventoryRect = GetComponent<RectTransform>();
-        inventoryRect.position = new Vector3(PlayerPrefs.GetFloat(gameObject.name + "xPos"),
+        inventoryRect.position = new Vector3(inventoryRect.position.x,
             PlayerPrefs.GetFloat(gameObject.name + "yPos"), 0f);
 //Пересоздать инвентарь  
         CreateLayout();

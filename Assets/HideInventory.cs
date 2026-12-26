@@ -11,6 +11,7 @@ namespace Services
             _positionX = transform.position.x;
             transform.position = new Vector3(-9999, transform.position.y, transform.position.z);
             _hide = true;
+            
         }
 
 
@@ -19,10 +20,12 @@ namespace Services
             if (!_hide)
             {
                 transform.position = new Vector3(-9999, transform.position.y, transform.position.z);
+                _hide = true;
             }
             else
             {
                 transform.position = new Vector3(_positionX, transform.position.y, transform.position.z);
+                _hide = false;
             }
 
           
