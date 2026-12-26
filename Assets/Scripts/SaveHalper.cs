@@ -70,7 +70,7 @@ public class SaveHalper : MonoBehaviour
     void Awake()
     {
         Savining = PlayerPrefs.GetInt(gameObject.name + "Savining");
-      //  PlayerSkills = new List<DB_MobSkills>();
+        //  PlayerSkills = new List<DB_MobSkills>();
     }
 
     void Start()
@@ -92,10 +92,10 @@ public class SaveHalper : MonoBehaviour
         // {
         //     Load();
         // } 
-        if (Application.loadedLevel == 1 && Savining==0)
+        if (Application.loadedLevel == 1 && Savining == 0)
         {
-          //  Save();
-          //  Load();
+            //  Save();
+            //  Load();
         }
         //ЗАГРУЖАЕМАЯ СЦЕНА РЫНОК И ИМЕЕТСЯ СОХРАНЕНИЕ ТО ЗАГРУЗИТЬ ИХ
         else if (Application.loadedLevel == 1 && Savining == 1)
@@ -197,11 +197,6 @@ public class SaveHalper : MonoBehaviour
 
         savequest2.triggSave = PlayerPrefs.GetInt("triggSave");
         savequest.quest1 = PlayerPrefs.GetInt("quest1");
-        GameObject[] inventories = GameObject.FindGameObjectsWithTag("Inventory");
-        foreach (GameObject inventory in inventories)
-        {
-            inventory.GetComponent<Inventory>().LoadInventory();
-        }
 
         GameObject[] tmp = GameObject.FindGameObjectsWithTag("ni4ka");
         foreach (GameObject _tmp in tmp)
@@ -211,6 +206,12 @@ public class SaveHalper : MonoBehaviour
         }
 
         GameObject.FindObjectOfType<PlayerHelper>().LoadPlayer();
+        GameObject[] inventories = GameObject.FindGameObjectsWithTag("Inventory");
+        foreach (GameObject inventory in inventories)
+        {
+            inventory.GetComponent<Inventory>().LoadInventory();
+                //     inventory.transform.parent.gameObject.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -221,9 +222,9 @@ public class SaveHalper : MonoBehaviour
     public void ForButtonsContOrNewGame(bool newgame)
     {
         soundSFX2.PlayOneShot(SFX2);
-        Savining=  PlayerPrefs.GetInt(gameObject.name + "Savining");
+        Savining = PlayerPrefs.GetInt(gameObject.name + "Savining");
         newGame = newgame;
-        if (Savining>0&&!newGame) //ПРОДОЛЖИТЬ
+        if (Savining > 0 && !newGame) //ПРОДОЛЖИТЬ
         {
             PlayerPrefs.SetInt(gameObject.name + "Savining", Savining = 1);
             LoadManager.levelName = "GameMenu";
@@ -246,6 +247,7 @@ public class SaveHalper : MonoBehaviour
             {
                 skill.ResetLvl();
             }
+
             soundSFX2.PlayOneShot(SFX2);
             PlayerPrefs.DeleteAll();
             PlayerPrefs.SetInt(gameObject.name + "Savining", Savining = 0);
@@ -260,10 +262,12 @@ public class SaveHalper : MonoBehaviour
     public void LoadFirstLvl()
     {
         //СОХРАНИТЬ ПОКУПКИ И ПРОДАЖИ
-        Save();
+      //  Save();
+    //  Load();
         soundSFX.PlayOneShot(SFX); //для звука кнопки.
         LoadManager.levelName = "Lvl1";
-        SceneManager.LoadScene("LoadScene");
+        SceneManager.LoadScene("Lvl1");
+       // SceneManager.LoadScene("LoadScene");
     }
 
     #endregion

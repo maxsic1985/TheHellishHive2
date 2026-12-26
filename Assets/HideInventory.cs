@@ -10,7 +10,12 @@ namespace Services
         {
             if (firstCicle == false)
             {
-               // gameObject.SetActive(false);
+                if (SaveHalper.Instance.Savining == 1)
+                {
+                  //  SaveHalper.Instance.Load();
+                }
+
+                gameObject.SetActive(false);
                 firstCicle = true;
             }
         }

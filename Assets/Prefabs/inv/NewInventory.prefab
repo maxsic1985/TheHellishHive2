@@ -755,6 +755,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: CharPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 11428140, guid: 3abd75dbdcb4ee544bca36559e5212ec, type: 3}
+      propertyPath: rows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 11428140, guid: 3abd75dbdcb4ee544bca36559e5212ec, type: 3}
+      propertyPath: slots
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 11428140, guid: 3abd75dbdcb4ee544bca36559e5212ec, type: 3}
+      propertyPath: panelPref
+      value: 
+      objectReference: {fileID: 4799254254441140371}
+    - target: {fileID: 11428140, guid: 3abd75dbdcb4ee544bca36559e5212ec, type: 3}
+      propertyPath: panelWidht
+      value: 60
+      objectReference: {fileID: 0}
     - target: {fileID: 22401196, guid: 3abd75dbdcb4ee544bca36559e5212ec, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5439288
@@ -840,6 +856,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3abd75dbdcb4ee544bca36559e5212ec, type: 3}
+--- !u!1 &4799254254441140371 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 106686, guid: 3abd75dbdcb4ee544bca36559e5212ec,
+    type: 3}
+  m_PrefabInstance: {fileID: 4799254254441115693}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &4799254254460821633 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 22401196, guid: 3abd75dbdcb4ee544bca36559e5212ec,

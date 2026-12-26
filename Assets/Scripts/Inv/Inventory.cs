@@ -409,8 +409,9 @@ public class Inventory : MonoBehaviour
         slotPaddingTop = PlayerPrefs.GetFloat(gameObject.name + "slotPaddingTop");
         slotSize = PlayerPrefs.GetFloat(gameObject.name + "slotSize");
 //Установить позицию инвентаря  
+        inventoryRect = GetComponent<RectTransform>();
         inventoryRect.position = new Vector3(PlayerPrefs.GetFloat(gameObject.name + "xPos"),
-            PlayerPrefs.GetFloat(gameObject.name + "yPos"), inventoryRect.position.z);
+            PlayerPrefs.GetFloat(gameObject.name + "yPos"), 0f);
 //Пересоздать инвентарь  
         CreateLayout();
 //объедянить строки  
