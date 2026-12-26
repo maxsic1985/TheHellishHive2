@@ -23047,6 +23047,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4799254254429720833, guid: a4da33383acc10142ab6b9b9b5a77dda,
+        type: 3}
+      propertyPath: sound2
+      value: 
+      objectReference: {fileID: 671195428}
     - target: {fileID: 5314517941026817638, guid: a4da33383acc10142ab6b9b9b5a77dda,
         type: 3}
       propertyPath: m_AnchorMax.y

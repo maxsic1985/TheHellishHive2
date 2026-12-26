@@ -337,10 +337,10 @@ public class Slot : MonoBehaviour, IPointerClickHandler
                     }
                 }
             }
-            if (calcStats)
-            {
+          //  if (calcStats)
+           // {
                 CharactersPanel.Instance.CalcStats();
-            }
+          //  }
         }
 
     }
