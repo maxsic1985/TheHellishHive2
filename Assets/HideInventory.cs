@@ -10,7 +10,7 @@ namespace Services
         {
             if (firstCicle == false)
             {
-                gameObject.SetActive(false);
+               // gameObject.SetActive(false);
                 firstCicle = true;
             }
         }

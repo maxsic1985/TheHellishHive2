@@ -547,6 +547,7 @@ public class Inventory : MonoBehaviour
                         {
 //добавить итем в слот и уменьшить кол-во итемов в слоте  
                             tmp.AddItem(item);
+                          
                             return true;
                         }
                     }

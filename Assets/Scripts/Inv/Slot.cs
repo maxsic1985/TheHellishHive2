@@ -124,6 +124,7 @@ public class Slot : MonoBehaviour, IPointerClickHandler
             stackText.text = items.Count.ToString();//вывести количество итемов в слоте
         }
         ChangeSprite(item.spriteNeutral, item.spriteHighlith);//сменить спрайты
+        SaveHalper.Instance.Save();
     }
     /// <summary>
     /// 

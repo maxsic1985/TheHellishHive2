@@ -45,15 +45,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PanelExit2: {fileID: 0}
-  Exitmenu3: {fileID: 0}
+  Exitmenu3: {fileID: 8300000, guid: 1984b6d3c2008496d970d19f71cc95b8, type: 3}
   ExitSource3: {fileID: 0}
-  SFX: {fileID: 0}
+  SFX: {fileID: 8300000, guid: f47dadc3e47bbec4990930e2bc497382, type: 3}
   soundSFX: {fileID: 0}
   SFX2: {fileID: 8300000, guid: f47dadc3e47bbec4990930e2bc497382, type: 3}
   soundSFX2: {fileID: 0}
   buttonContinius: {fileID: 0}
   Savining: 0
-  savequest: {fileID: 11466064, guid: 278d53cb9c9cfdc4088445a2459a36cc, type: 3}
+  savequest: {fileID: 0}
   savequest2: {fileID: 11477730, guid: baa59741d1b596a40a336cb1ec18e691, type: 3}
   Task1Completed: 0
   Task2Completed: 0
