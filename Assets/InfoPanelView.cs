@@ -42,8 +42,14 @@ public class InfoPanelView : MonoBehaviour
         
         
         Name.text = qualityTxt.ToString();
-        Description.text = InventoryManager.Instance.From.CurrentItem.Item.Description;
-        ItemType.text = InventoryManager.Instance.From.CurrentItem.Item.ItemType.ToString();
+        
+        string textDescr = string.Format(
+            "{0}\n<color=green>{1} $</color>",
+            InventoryManager.Instance.From.CurrentItem.Item.Description,
+            (InventoryManager.Instance.From.CurrentItem.Item.Price / 2).ToString());
+
+        Description.text = textDescr;
+        ItemType.text = (InventoryManager.Instance.From.CurrentItem.Item.Price/2).ToString();
         ItemImage.sprite = InventoryManager.Instance.From.CurrentItem.spriteHighlith;
     }
 }
