@@ -22930,12 +22930,12 @@ PrefabInstance:
     - target: {fileID: 442198769203708714, guid: a4da33383acc10142ab6b9b9b5a77dda,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 687
       objectReference: {fileID: 0}
     - target: {fileID: 442198769203708714, guid: a4da33383acc10142ab6b9b9b5a77dda,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 429
       objectReference: {fileID: 0}
     - target: {fileID: 442198769203708714, guid: a4da33383acc10142ab6b9b9b5a77dda,
         type: 3}
