@@ -27,6 +27,9 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     /// 
     /// </summary>
     public ItemType canContain;
+
+    public Slot from;
+
     #endregion
     #region PROPERTIES
     /// <summary>
@@ -226,7 +229,7 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        Slot from = GetComponent<Slot>();
+         from = GetComponent<Slot>();
         if (eventData.button == PointerEventData.InputButton.Right && !GameObject.Find("Hover") && canvasGroup != null && canvasGroup.alpha > 0)//нажатие на правую кнопку мыши
         {
             UseItem(from);
