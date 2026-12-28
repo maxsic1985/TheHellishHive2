@@ -70,7 +70,6 @@ public class _randomMob : MonoBehaviour
     public GameObject MenuNoBattle;
     public GameObject MenuBattle;
     public GameObject ButtonEndRound;
-    private bool enbBattle;
     public bool boosIsView;
     private bool isTransformToBattle;
     private float timer;
@@ -80,12 +79,9 @@ public class _randomMob : MonoBehaviour
     private int _killBoss = 0;
 
     private MenuManager MM;
+    public Mob selectedMob;
 
-    public bool EnbBattle
-    {
-        get { return enbBattle; }
-        set { enbBattle = value; }
-    }
+  
 
     public bool triggerBossBool { get; private set; }
 
@@ -192,6 +188,8 @@ public class _randomMob : MonoBehaviour
             coliderzon = "TriggerBoss";
             cnt = 0.25f; //уменьшить cnt  чтобы не ждать все время
             print(coliderzon);
+            SaveHalper.Instance.BossIsTrigger = 1;
+            SaveHalper.Instance.Save();
         }
     }
 
@@ -305,6 +303,9 @@ public class _randomMob : MonoBehaviour
     public void damagemobLeft()
     {
         var mob = GameObject.FindGameObjectWithTag("Left").GetComponentInChildren<Mob>();
+        selectedMob = mob;
+        var oldAttack = mob.Atack;
+        mob.Atack = oldAttack;
         if (mob != null)
         {
             if (this.GetComponent<damage>().typeAttack == 1)
@@ -314,6 +315,15 @@ public class _randomMob : MonoBehaviour
             else if (this.GetComponent<damage>().typeAttack == 2)
             {
                 CheckReflection(mob, effekt2);
+            }
+            else if (this.GetComponent<damage>().typeAttack == 4)
+            {
+                
+                mob.SetMinDamageDeBuf = true;
+                
+                mob.GetComponentInChildren<EnemyHP>().ImpactDamageOnMob(effekt1);
+                GetComponent<PVP>().selectPlayer = 0;
+                GetComponent<PVP>().selectTypeAtack = 0;
             }
 
             this.GetComponent<damage>().IsGo = true;
@@ -321,12 +331,16 @@ public class _randomMob : MonoBehaviour
             hideMenuBattle();
             this.GetComponent<SpeedHelper>().WhoIsDamag();
             HideButtoms();
+          
         }
     }
     
     public void damagenobRight()
     {
         var mob = GameObject.FindGameObjectWithTag("Right").GetComponentInChildren<Mob>();
+        selectedMob = mob;
+        var oldAttack = mob.Atack;
+        mob.Atack = oldAttack;
         if (mob != null)
         {
             if (this.GetComponent<damage>().typeAttack == 1)
@@ -336,6 +350,14 @@ public class _randomMob : MonoBehaviour
             else if (this.GetComponent<damage>().typeAttack == 2)
             {
                 CheckReflection(mob, effekt2);
+            }
+            else if (this.GetComponent<damage>().typeAttack == 4)
+            {
+                mob.SetMinDamageDeBuf = true;
+                
+                mob.GetComponentInChildren<EnemyHP>().ImpactDamageOnMob(effekt1);
+                GetComponent<PVP>().selectPlayer = 0;
+                GetComponent<PVP>().selectTypeAtack = 0;
             }
 
             this.GetComponent<damage>().IsGo = true;
@@ -349,6 +371,9 @@ public class _randomMob : MonoBehaviour
     public void damagenobCentr()
     {
         var mob = GameObject.FindGameObjectWithTag("Centr").GetComponentInChildren<Mob>();
+        selectedMob = mob;
+        var oldAttack = mob.Atack;
+        mob.Atack = oldAttack;
         if (mob != null)
         {
             if (this.GetComponent<damage>().typeAttack == 1)
@@ -358,6 +383,16 @@ public class _randomMob : MonoBehaviour
             else if (this.GetComponent<damage>().typeAttack == 2)
             {
                 CheckReflection(mob, effekt2);
+            }
+            else if (this.GetComponent<damage>().typeAttack == 4)
+            {
+              
+                mob.SetMinDamageDeBuf = true;
+                
+                mob.GetComponentInChildren<EnemyHP>().ImpactDamageOnMob(effekt1);
+                GetComponent<PVP>().selectPlayer = 0;
+                GetComponent<PVP>().selectTypeAtack = 0;
+             //   mob.Atack = oldAttack;
             }
 
             print("Centr");
@@ -403,6 +438,7 @@ public class _randomMob : MonoBehaviour
         hideMenuBattle();
         this.GetComponent<SpeedHelper>().WhoIsDamag();
         HideButtoms();
+        selectedMob = null;
     }
 
     //Спрятать кнопки Атака
@@ -672,7 +708,7 @@ public class _randomMob : MonoBehaviour
             addMob = false;
             mobIsKilled = true;
             ShowMenuNoBattle();
-            EnbBattle = true;
+            PlayerAttack.Instance.EnbBattle = true;
             // MobileControlCanvas.GetComponentInChildren<Canvas>().enabled = true;
             //показать меню боя   
             SaveHalper.Instance.Save();

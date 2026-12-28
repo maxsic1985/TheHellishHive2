@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0528686d5a324e28b5ad0d8f0de32742, type: 3}
+  m_Name: DefenceUP
+  m_EditorClassIdentifier: 
+  Skill: 207
+  SkillSprite: {fileID: 6630929035586690176, guid: ad1223edf1d858f4e97f821eddbaeb7b,
+    type: 3}
+  SkillName: "\u041A\u0430\u043C\u0435\u043D\u043D\u0430\u044F \u0431\u0440\u043E\u043D\u044F "
+  SkillDescription: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+    \u0437\u0430\u0449\u0438\u0442\u0443 \u043D\u0430 \u0431\u043E\u0439"
+  Power: 5
+  Shans: 0
+  Mana: 10
+  InitPower: 5
+  InitShans: 0
+  InitMana: 10
+  UpStepPower: 2
+  UpStepShans: 0
+  UpStepMana: 2
+  AccessLvl: 0
+  IsUse: 0
+  Miss: 0
+  MaxSkillLvl: 10
+  CurrentSkillLVL: 1
+  StartUpLvlCost: 5
+  UpLvlCost: 5
+  SkillNameRu: "\u041A\u0430\u043C\u0435\u043D\u043D\u0430\u044F \u0431\u0440\u043E\u043D\u044F "
+  SkillNameEn: Stone armor
+  SkillDescriptionRu: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+    \u0437\u0430\u0449\u0438\u0442\u0443 \u043D\u0430 \u0431\u043E\u0439"
+  SkillDescriptionEn: Increases defense in combat
+  coinsKey: coins

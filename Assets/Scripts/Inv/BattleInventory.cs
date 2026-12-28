@@ -25,7 +25,7 @@ public class BattleInventory : Inventory
         {
             if (!slotsMassive[i].isEmpty)
             {
-                content += i + "-" + slotsMassive[i].Items.Peek().Item.ItemName + ";";
+                content += i + "-" + slotsMassive[i].Items.Peek().Item.SpriteNeutral + ";";
             }
             PlayerPrefs.SetString("BattlePanel", content);
             PlayerPrefs.Save();
@@ -47,7 +47,7 @@ public class BattleInventory : Inventory
 
             GameObject loaditem = Instantiate(InventoryManager.Instance.itemObject);
             loaditem.AddComponent<ItemScript>();
-            loaditem.GetComponent<ItemScript>().Item = InventoryManager.Instance.ItemCont.Consumeables.Find(x => x.ItemName == itemName);
+            loaditem.GetComponent<ItemScript>().Item = InventoryManager.Instance.ItemCont.Consumeables.Find(x => x.SpriteNeutral == itemName);
             slotsMassive[index].AddItem(loaditem.GetComponent<ItemScript>());
         }
     }
@@ -66,7 +66,7 @@ public class BattleInventory : Inventory
                         playerDamage.IsGo = true;
                         _pvp.selectPlayer = 0;
                         _pvp.selectTypeAtack = 0;
-                        _pvp.SelectTypeAttack();
+                        _pvp.SelectTypeAttack(_pvp.selectTypeAtack);
                         d.typeAttack = 0;
                         sh.playerStep = false;
                         rm.hideMenuBattle();

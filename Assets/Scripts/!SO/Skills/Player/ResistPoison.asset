@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0528686d5a324e28b5ad0d8f0de32742, type: 3}
+  m_Name: ResistPoison
+  m_EditorClassIdentifier: 
+  Skill: 205
+  SkillSprite: {fileID: -4674153189587789673, guid: 0b8a232697e181b45915b3bfd61adc52,
+    type: 3}
+  SkillName: "\u0410\u043D\u0442\u0438\u0434\u043E\u0442"
+  SkillDescription: "\u0428\u0430\u043D\u0441 \u0431\u043B\u043E\u043A\u0430 \u044F\u0434\u0430,
+    \u0437\u0430\u0432\u0438\u0441\u0438\u0442 \u043E\u0442 \u0441\u0438\u043B\u044B
+    \u0443\u043C\u0435\u043D\u0438\u044F"
+  Power: 30
+  Shans: 30
+  Mana: 10
+  InitPower: 30
+  InitShans: 30
+  InitMana: 10
+  UpStepPower: 5
+  UpStepShans: 5
+  UpStepMana: 2
+  AccessLvl: 3
+  IsUse: 0
+  Miss: 0
+  MaxSkillLvl: 10
+  CurrentSkillLVL: 1
+  StartUpLvlCost: 5
+  UpLvlCost: 45
+  SkillNameRu: "\u0410\u043D\u0442\u0438\u0434\u043E\u0442"
+  SkillNameEn: Antidote
+  SkillDescriptionRu: "\u0428\u0430\u043D\u0441 \u0431\u043B\u043E\u043A\u0430 \u044F\u0434\u0430,
+    \u0437\u0430\u0432\u0438\u0441\u0438\u0442 \u043E\u0442 \u0441\u0438\u043B\u044B
+    \u0443\u043C\u0435\u043D\u0438\u044F"
+  SkillDescriptionEn: "The chance of blocking poison depends on the skill\u2019s
+    power."
+  coinsKey: coins

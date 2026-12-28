@@ -56,6 +56,26 @@ public abstract class Item
             newLine = "\n";//перевод строки
         }
 
+        color = GetQualityColor();
+        switch (YG2.envir.language)
+        {
+            case "ru":
+                return string.Format("<color=" + color + "><size=16>{0}</size></color><size=14><i><color=lime>" + newLine + "{1}</color></i>\n{3}</size>", ItemName, Description, ItemType.ToString().ToLower(), "Цена: "+ Price.ToString());
+                break;
+            case "en":
+                return string.Format("<color=" + color + "><size=16>{0}</size></color><size=14><i><color=lime>" + newLine + "{1}</color></i>\n{3}</size>", ItemName, Description, ItemType.ToString().ToLower(), "Price: "+ Price.ToString());
+                break;
+            default:
+                return string.Format("<color=" + color + "><size=16>{0}</size></color><size=14><i><color=lime>" + newLine + "{1}</color></i>\n{3}</size>", ItemName, Description, ItemType.ToString().ToLower(), "Цена: "+ Price.ToString());
+                break;
+        } 
+      
+
+    }
+
+    public string GetQualityColor()
+    {
+        string color = string.Empty;
         switch (Quality)//установка цветов текста в описании итема 
         {
             case Quality.COMMON:
@@ -77,19 +97,7 @@ public abstract class Item
                 color = "red";
                 break;
         }
-        switch (YG2.envir.language)
-        {
-            case "ru":
-                return string.Format("<color=" + color + "><size=16>{0}</size></color><size=14><i><color=lime>" + newLine + "{1}</color></i>\n{3}</size>", ItemName, Description, ItemType.ToString().ToLower(), "Цена: "+ Price.ToString());
-                break;
-            case "en":
-                return string.Format("<color=" + color + "><size=16>{0}</size></color><size=14><i><color=lime>" + newLine + "{1}</color></i>\n{3}</size>", ItemName, Description, ItemType.ToString().ToLower(), "Price: "+ Price.ToString());
-                break;
-            default:
-                return string.Format("<color=" + color + "><size=16>{0}</size></color><size=14><i><color=lime>" + newLine + "{1}</color></i>\n{3}</size>", ItemName, Description, ItemType.ToString().ToLower(), "Цена: "+ Price.ToString());
-                break;
-        } 
-      
 
+        return color;
     }
 }

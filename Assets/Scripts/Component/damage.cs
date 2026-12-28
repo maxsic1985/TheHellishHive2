@@ -1,19 +1,22 @@
 ﻿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Skills;
+using UnityEngine.Serialization;
 using YG;
 
 /// <summary>
 /// Класс реализует интерфейс Idamage,
 /// вешается на все то что можно дамажить 
 /// </summary>
+
 public class damage : MonoBehaviour, Idamage
 
 {
     #region Variables
     public AudioClip AtPlay;
 
-    public AudioSource Attack;
+    [FormerlySerializedAs("Attack")] public AudioSource attackClipAudioSource;
 
     SpeedHelper sh;
 
@@ -85,11 +88,6 @@ public class damage : MonoBehaviour, Idamage
         }
     }
 
-
-
-    public bool checkDefenceUp { get; private set; }
-    public bool checkMassAttack { get; set; }
-
     _randomMob rm;
     #endregion
     #region Voids
@@ -102,65 +100,46 @@ public class damage : MonoBehaviour, Idamage
         {
             case 1:
 
-                damToMob = GetComponent<PlayerHelper>().Atack;
-                Attack.GetComponent<AudioSource>().PlayOneShot(AtPlay);
-                print("удар мечем");
-
+                damToMob = PlayerAttack.Instance.SimpleAttack();
+                attackClipAudioSource.GetComponent<AudioSource>().PlayOneShot(AtPlay);
                 break;
             case 2:
-                damToMob = GetComponent<PlayerHelper>().Atack + (GetComponent<PlayerHelper>().Atack/2);//GetComponent<PlayerHelper>().Intelect
-                mana = GetComponent<PlayerHelper>().ManaCur -= 10;
-                Attack.GetComponent<AudioSource>().PlayOneShot(AtPlay);
-                print("Атака магией 1");
+                damToMob = PlayerAttack.Instance.SimpleMagicAttack();
+                attackClipAudioSource.GetComponent<AudioSource>().PlayOneShot(AtPlay);
                 break;
             case 3:
-                damToMob = 0;//GetComponent<PlayerHelper>().Intelect
+                damToMob = 0;//PlayerAttack.Instance.StanAtack();
                 print("Отражение");
+                break;
+            case 4:
+                damToMob =    PlayerAttack.Instance.MinDamageForTargetMob(GetComponent<_randomMob>().selectedMob);
+                Debug.Log(GetComponent<_randomMob>().selectedMob);
+                attackClipAudioSource.GetComponent<AudioSource>().PlayOneShot(AtPlay);
                 break;
             default:
                 break;
         }
 
     }
-    public void DefenceUp()//Баф на пдеф
-    {
-        float w = Screen.width;
-        float h = Screen.height;
-        if (!checkDefenceUp)
-        {
-            mana = GetComponent<PlayerHelper>().ManaCur -= 50;
-            GetComponent<PlayerHelper>().Stamina += 4;
-            Attack.GetComponent<AudioSource>().PlayOneShot(AtPlay);
-            print("Атака магией 1");
-            var msgTxt= YG2.envir.language == "en" ? "Defence UP":"Защита Увеличена";
-            CombatTextManager.Instance.CreateText(new Vector2(w / 2, h / 2), msgTxt, Color.green);
-            checkDefenceUp = true;
-        }
-
-
-    }
-    public void DefenceDown()//Снятие бафа на пдеф
-    {
-        GetComponent<PlayerHelper>().Stamina -= 10;
-    }
+   
 
     public IEnumerator MassAttack()
     {
         GameObject[] mobs = GameObject.FindGameObjectsWithTag("Mob");
-        print(checkMassAttack);
-        if (!checkMassAttack)
+        if (!PlayerAttack.Instance.SimpleMassAttack.IsUse)
         {
+            PlayerHelper.Instance.ManaCur -= PlayerAttack.Instance.SimpleMassAttack.Mana;
             rm.hideMenuBattle();
             IsGo = true;
             for (int i = 0; i < mobs.Length; i++)
             {
-                checkMassAttack = true;
-                damToMob = GetComponent<PlayerHelper>().Intelect+GetComponent<PlayerHelper>().Atack;
+                PlayerAttack.Instance.SimpleMassAttack.IsUse = true;
+                damToMob = PlayerAttack.Instance.MassAttack();
                 mobs[i].GetComponent<EnemyHP>().ImpactDamageOnMob(rm.effekt3);
                 print(ImpactDamageToMob());
-                yield return new WaitForSeconds(0.3f);
+                yield return new WaitForSeconds(0.2f);
             }
-            mana = GetComponent<PlayerHelper>().ManaCur -= 30;
+         //   mana = GetComponent<PlayerHelper>().ManaCur -= 30;
 
 
          
@@ -170,7 +149,7 @@ public class damage : MonoBehaviour, Idamage
             sh.WhoIsDamag();
 
             rm.hideMenuBattle();
-            checkMassAttack = false;
+            PlayerAttack.Instance.SimpleMassAttack.IsUse = false;
         }
     }
 
@@ -189,7 +168,7 @@ public class damage : MonoBehaviour, Idamage
     /// </summary>
     /// <returns>Урон по мобу</returns>
     public int ImpactDamageToMob()
-    {if (!checkMassAttack)
+    {if (!PlayerAttack.Instance.SimpleMassAttack.IsUse)
         {
             GetDamageToMob();
         }
@@ -217,19 +196,6 @@ public class damage : MonoBehaviour, Idamage
 
         rm = FindObjectOfType<_randomMob>();
         sh = FindObjectOfType<SpeedHelper>();
-    }
-    void Update()
-    {
-        if (rm.EnbBattle && checkDefenceUp)
-        {
-            DefenceDown();
-            checkDefenceUp = false;
-
-        }
-        else if (rm.EnbBattle)
-        {
-            checkMassAttack = false;
-        }
     }
     #endregion
 }

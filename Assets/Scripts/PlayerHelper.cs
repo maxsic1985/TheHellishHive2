@@ -1,7 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using Skills;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using YG;
 
 public class PlayerHelper : MonoBehaviour
@@ -72,8 +74,12 @@ public class PlayerHelper : MonoBehaviour
     public int baseAtack;
     public int baseStamina;
     public int baseSpeed;
+    public int baseIQ;
     public bool _blockOut;
     public bool _hasPoison;
+    public bool _hasPoisonResist;
+    public bool HasStan;
+    public bool _hasStanResist;
     private ihp _ihp;
     private int curLevel;
     [SerializeField] private int lvlPlayer = 1; //уровень героя
@@ -84,7 +90,7 @@ public class PlayerHelper : MonoBehaviour
     public Inventory inventory;
 
     // private Inventory chest; //банк
-    public Inventory CharPanel;
+ //   public Inventory CharPanel;
 
 
     private int intellect;
@@ -117,6 +123,8 @@ public class PlayerHelper : MonoBehaviour
     /// </summary>
     public int HpCur;
 
+    public int AtackCur;
+
     public int Stamina
     {
         get { return stamina; }
@@ -129,7 +137,7 @@ public class PlayerHelper : MonoBehaviour
         {
             if (instance == null)
             {
-                instance = GameObject.FindObjectOfType<PlayerHelper>();
+                instance = FindObjectOfType<PlayerHelper>();
             }
 
             return instance;
@@ -139,11 +147,7 @@ public class PlayerHelper : MonoBehaviour
     /// <summary>
     /// Физ Атака Героя
     /// </summary>
-    public int Atack
-    {
-        get { return atack; }
-        set { atack = value; }
-    }
+
 
     /// <summary>
     /// Накопленный опыт
@@ -353,22 +357,22 @@ public class PlayerHelper : MonoBehaviour
             //   namePlayer.text = namePlayerString;
             if (LvlPlayer >= 10)
             {
-                texlvl2.text = "Max Lvl";
+          //      texlvl2.text = "Max Lvl";
                 texlvl.text = "Max Lvl";
             }
             else
             {
-                texlvl2.text = lvlPlayer.ToString();
+           //     texlvl2.text = lvlPlayer.ToString();
                 texlvl.text = lvlPlayer.ToString();
             }
 
-            HPtext.text = "" + HpCur + "/" + hpMax.ToString();
+//            HPtext.text = "" + HpCur + "/" + hpMax.ToString();
             HPtextBAR.text = "" + HpCur + "/" + hpMax.ToString();
             MPtextBAR.text = "" + ManaCur + "/" + manaMax.ToString();
-            MPtext.text = "" + ManaCur + "/" + manaMax.ToString();
+  //          MPtext.text = "" + ManaCur + "/" + manaMax.ToString();
             manaPlayer.value = ManaCur;
             manaPlayer.maxValue = manaMax;
-            LVLMenutext.text = "" + Exp + "/" + maxexp.ToString();
+//            LVLMenutext.text = "" + Exp + "/" + maxexp.ToString();
             hPText.value = HpCur;
             Debug.Log($"HpCur:{HpCur}");
             hPText.maxValue = hpMax;
@@ -483,6 +487,8 @@ public class PlayerHelper : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         GoldCur = GoldCur / 2;
         HpCur = HpMax / 2;
+        PlayerAttack.Instance.EndRoundActions();
+        PlayerAttack.Instance.DeathActions();
         SaveHalper.Instance.Save();
         LoadManager.levelName = "GameMenu";
         SceneManager.LoadScene("LoadScene");
@@ -511,7 +517,7 @@ public class PlayerHelper : MonoBehaviour
     //Открыть окно персонажа
     public void OpenCharPanel()
     {
-        CharPanel.GetComponent<Inventory>().ShowInventory();
+    //    CharPanel.GetComponent<Inventory>().ShowInventory();
     }
 
     /// <summary>
@@ -534,9 +540,9 @@ public class PlayerHelper : MonoBehaviour
     {
         if (Application.loadedLevel != 1)
         {
-            this.Atack = atack + baseAtack;
-            this.Speed = speed + baseSpeed;
-            this.Stamina = stamina + baseStamina;
+            AtackCur = atack + baseAtack;
+            Speed = speed + baseSpeed;
+            Stamina = stamina + baseStamina;
             this.intellect = intellect + baseIntellect;
             if (statsText)
             {
@@ -544,15 +550,15 @@ public class PlayerHelper : MonoBehaviour
                 {
                     case "ru":
                         statsText.text = string.Format("Защ: {0}\nСкор: {1}\nИнт: {2}\nУрон: {3}", this.Stamina,
-                            this.Speed, this.intellect, this.Atack);
+                            this.Speed, this.intellect, this.AtackCur);
                         break;
                     case "en":
                         statsText.text = string.Format("Def: {0}\nSpeed: {1}\nInt: {2}\nDamage: {3}", this.Stamina,
-                            this.Speed, this.intellect, this.Atack);
+                            this.Speed, this.intellect, this.AtackCur);
                         break;
                     default:
                         statsText.text = string.Format("Защ: {0}\nСкор: {1}\nИнт: {2}\nУрон: {3}", this.Stamina,
-                            this.Speed, this.intellect, this.Atack);
+                            this.Speed, this.intellect, this.AtackCur);
                         break;
                 }
             }
@@ -662,7 +668,7 @@ public class PlayerHelper : MonoBehaviour
                 Destroy(mobsonScene[i]);
             }
 
-            rm.EnbBattle = true;
+            PlayerAttack.Instance.EnbBattle = true;
             _pvp.selectTypeAtack = 0;
         }
         else //иначе пропускаем ход
@@ -678,7 +684,7 @@ public class PlayerHelper : MonoBehaviour
             playerDamage.IsGo = true;
             _pvp.selectPlayer = 0;
             _pvp.selectTypeAtack = 0;
-            _pvp.SelectTypeAttack();
+            _pvp.SelectTypeAttack(_pvp.selectTypeAtack);
             d.typeAttack = 3;
             sh.playerStep = false;
             sh.endRound = true;

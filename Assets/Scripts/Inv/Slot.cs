@@ -27,6 +27,9 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     /// 
     /// </summary>
     public ItemType canContain;
+
+    public Slot from;
+
     #endregion
     #region PROPERTIES
     /// <summary>
@@ -115,7 +118,8 @@ public class Slot : MonoBehaviour, IPointerClickHandler
 
         if (isEmpty)
         {
-            transform.parent.GetComponent<Inventory>().EmptySlots--;//убавить количество пустых слотов в инвентаре
+            gameObject.GetComponentInParent<Inventory>(true).EmptySlots--;
+         //   transform.parent.GetComponent<Inventory>().EmptySlots--;//убавить количество пустых слотов в инвентаре
         }
         items.Push(item);//в кучу добавить выбраный итем
         if (items.Count > 1)//если элемент в куче больше 1
@@ -123,6 +127,8 @@ public class Slot : MonoBehaviour, IPointerClickHandler
             stackText.text = items.Count.ToString();//вывести количество итемов в слоте
         }
         ChangeSprite(item.spriteNeutral, item.spriteHighlith);//сменить спрайты
+//        gameObject.GetComponentInParent<Inventory>().SaveInventory();
+        //SaveHalper.Instance.Save();
     }
     /// <summary>
     /// 
@@ -179,7 +185,9 @@ public class Slot : MonoBehaviour, IPointerClickHandler
         stackText.text = string.Empty;
         if (transform.parent != null)
         {
-            transform.parent.GetComponent<Inventory>().EmptySlots++;
+            var es = gameObject.GetComponentInParent<Inventory>(true);
+            es.EmptySlots++;
+            // transform.parent.GetComponent<Inventory>().EmptySlots++;
         }
     }
     /// <summary>
@@ -221,7 +229,7 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        Slot from = GetComponent<Slot>();
+         from = GetComponent<Slot>();
         if (eventData.button == PointerEventData.InputButton.Right && !GameObject.Find("Hover") && canvasGroup != null && canvasGroup.alpha > 0)//нажатие на правую кнопку мыши
         {
             UseItem(from);
@@ -332,10 +340,10 @@ public class Slot : MonoBehaviour, IPointerClickHandler
                     }
                 }
             }
-            if (calcStats)
-            {
+          //  if (calcStats)
+           // {
                 CharactersPanel.Instance.CalcStats();
-            }
+          //  }
         }
 
     }

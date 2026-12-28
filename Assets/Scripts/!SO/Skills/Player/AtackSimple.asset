@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0528686d5a324e28b5ad0d8f0de32742, type: 3}
+  m_Name: AtackSimple
+  m_EditorClassIdentifier: 
+  Skill: 207
+  SkillSprite: {fileID: 7373219554761115975, guid: 54ff6749d2537164fbd6a0c5b2f350cb,
+    type: 3}
+  SkillName: "\u0410\u0442\u0430\u043A\u0430 \u043E\u0440\u0443\u0436\u0438\u0435\u043C"
+  SkillDescription: "\u0410\u0442\u0430\u043A\u0430 \u043E\u0440\u0443\u0436\u0438\u0435\u043C"
+  Power: 5
+  Shans: 5
+  Mana: 0
+  InitPower: 5
+  InitShans: 5
+  InitMana: 0
+  UpStepPower: 2
+  UpStepShans: 2
+  UpStepMana: 2
+  AccessLvl: 0
+  IsUse: 0
+  Miss: 0
+  MaxSkillLvl: 10
+  CurrentSkillLVL: 1
+  StartUpLvlCost: 5
+  UpLvlCost: 45
+  SkillNameRu: "\u0410\u0442\u0430\u043A\u0430 \u043E\u0440\u0443\u0436\u0438\u0435\u043C"
+  SkillNameEn: Attack with weapons
+  SkillDescriptionRu: "\u0410\u0442\u0430\u043A\u0430 \u043E\u0440\u0443\u0436\u0438\u0435\u043C"
+  SkillDescriptionEn: Attack with weapons
+  coinsKey: coins

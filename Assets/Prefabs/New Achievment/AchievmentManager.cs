@@ -410,6 +410,7 @@ public class AchievmentManager : MonoBehaviour
         ///Base
         if (_scene.name == "Lvl1")
         {
+            SaveHalper.Instance.Task3Completed = 1;
             EarnAcheivment("Adventurer");
         }
 
