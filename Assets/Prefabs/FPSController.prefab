@@ -393,9 +393,9 @@ MonoBehaviour:
   prefabMobType14: {fileID: 0}
   prefabMobType15: {fileID: 0}
   Boss: {fileID: 0}
-  Left: {fileID: 187162}
-  Right: {fileID: 181096}
-  Center: {fileID: 120306}
+  Left: {fileID: 472372}
+  Right: {fileID: 492204}
+  Center: {fileID: 471440}
   mobLeft: {fileID: 0}
   mobCentr: {fileID: 0}
   mobRight: {fileID: 0}
@@ -540,7 +540,6 @@ MonoBehaviour:
   lvlPlayer: 1
   exp: 0
   inventory: {fileID: 0}
-  CharPanel: {fileID: 0}
   stamina: 0
   speed: 0
   ShowMenuBtn: {fileID: 0}
