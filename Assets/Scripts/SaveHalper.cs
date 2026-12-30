@@ -37,6 +37,7 @@ public class SaveHalper : MonoBehaviour
     public AnimationDialog savequest;
     public LV1Dialog savequest2;
 
+    public int Money;
     public int Task1Completed;
     public int Task2Completed;
     public int Task3Completed;
@@ -118,6 +119,8 @@ public class SaveHalper : MonoBehaviour
     {
         // SaveBag();
 
+        PlayerPrefs.SetInt("Money", PlayerHelper.Instance.GoldCur);
+        
         PlayerPrefs.SetInt("Task1Completed", Task1Completed);
         PlayerPrefs.SetInt("Task2Completed", Task2Completed);
         PlayerPrefs.SetInt("Task3Completed", Task3Completed);
@@ -141,6 +144,35 @@ public class SaveHalper : MonoBehaviour
         ISaveIt = true;
     }
 
+    public void Load()
+    {
+        
+        Money= PlayerPrefs.GetInt("Money");
+        Task1Completed = PlayerPrefs.GetInt("Task1Completed");
+        Task2Completed = PlayerPrefs.GetInt("Task2Completed");
+        Task3Completed = PlayerPrefs.GetInt("Task3Completed");
+        BossIsTrigger = PlayerPrefs.GetInt("TrigBoss");
+
+
+        savequest2.triggSave = PlayerPrefs.GetInt("triggSave");
+        savequest.quest1 = PlayerPrefs.GetInt("quest1");
+
+        GameObject[] tmp = GameObject.FindGameObjectsWithTag("ni4ka");
+        foreach (GameObject _tmp in tmp)
+        {
+            if (PlayerPrefs.GetInt(_tmp.name) == 1)
+                _tmp.SetActive(false);
+        }
+
+        GameObject.FindObjectOfType<PlayerHelper>().LoadPlayer();
+        GameObject[] inventories = GameObject.FindGameObjectsWithTag("Inventory");
+        foreach (GameObject inventory in inventories)
+        {
+            inventory.GetComponent<Inventory>().LoadInventory();
+            //     inventory.transform.parent.gameObject.SetActive(false);
+        }
+    }
+    
     public void Quit11()
     {
         LoadManager.levelName = "MainMenu";
@@ -169,6 +201,8 @@ public class SaveHalper : MonoBehaviour
         }
     }
 
+    
+
     // public void SaveBag()
     // {
     //     GameObject[] tmp = GameObject.FindGameObjectsWithTag("ni4ka");
@@ -187,32 +221,7 @@ public class SaveHalper : MonoBehaviour
     /// <summary>
     /// Загрузить 
     /// </summary>
-    public void Load()
-    {
-        Task1Completed = PlayerPrefs.GetInt("Task1Completed");
-        Task2Completed = PlayerPrefs.GetInt("Task2Completed");
-        Task3Completed = PlayerPrefs.GetInt("Task3Completed");
-        BossIsTrigger = PlayerPrefs.GetInt("TrigBoss");
-
-
-        savequest2.triggSave = PlayerPrefs.GetInt("triggSave");
-        savequest.quest1 = PlayerPrefs.GetInt("quest1");
-
-        GameObject[] tmp = GameObject.FindGameObjectsWithTag("ni4ka");
-        foreach (GameObject _tmp in tmp)
-        {
-            if (PlayerPrefs.GetInt(_tmp.name) == 1)
-                _tmp.SetActive(false);
-        }
-
-        GameObject.FindObjectOfType<PlayerHelper>().LoadPlayer();
-        GameObject[] inventories = GameObject.FindGameObjectsWithTag("Inventory");
-        foreach (GameObject inventory in inventories)
-        {
-            inventory.GetComponent<Inventory>().LoadInventory();
-                //     inventory.transform.parent.gameObject.SetActive(false);
-        }
-    }
+ 
 
     /// <summary>
     /// Продолжить игру 
